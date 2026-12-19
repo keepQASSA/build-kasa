@@ -79,6 +79,10 @@ PRODUCT_SYSTEM_SERVER_APPS += \
     KeyChain \
     Telecom \
 
+# SystemUI is persistent and hot at boot. Compile it fully so it doesn't rely on
+# profile-guided JIT during the first launches (small ROM-size tradeoff).
+PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI
+
 PRODUCT_COPY_FILES += \
     frameworks/av/media/libeffects/data/audio_effects.conf:system/etc/audio_effects.conf
 

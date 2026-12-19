@@ -354,6 +354,21 @@ $(foreach c,$(PRODUCT_SANITIZER_MODULE_CONFIGS),\
     $(eval SANITIZER.$(TARGET_PRODUCT).$(m).CONFIG := $(cf))))
 _psmc_modules :=
 
+# Universal daily-use defaults. Devices/vendors can still override these.
+# Strip local-variable debug tables from user/userdebug Java builds (stack traces
+# are unaffected; only JDWP detail is reduced) to keep dex/odex smaller.
+ifndef PRODUCT_MINIMIZE_JAVA_DEBUG_INFO
+  PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+endif
+
+# Don't ship the debug ART build on user/userdebug images; it is only useful for
+# runtime debugging and wastes system image space.
+ifndef PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD
+  ifneq (eng,$(TARGET_BUILD_VARIANT))
+    PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
+  endif
+endif
+
 # Reset ADB keys for non-debuggable builds
 ifeq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
   PRODUCT_ADB_KEYS :=

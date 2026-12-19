@@ -43,6 +43,13 @@ ifeq ($(HOST_OS),linux)
   endif
 endif
 
+# Use the non-debug dex2oat for non-eng builds. The debug host tool is slower
+# and uses more host RAM during builds without changing generated code.
+# Eng builds and explicit USE_DEX2OAT_DEBUG=true keep the debug tool.
+ifneq (eng,$(TARGET_BUILD_VARIANT))
+  USE_DEX2OAT_DEBUG ?= false
+endif
+
 # Default to debug version to help find bugs.
 # Set USE_DEX2OAT_DEBUG to false for only building non-debug versions.
 ifeq ($(USE_DEX2OAT_DEBUG),false)
